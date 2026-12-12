@@ -62,13 +62,14 @@ a{color:#ff6b63}
 .plan{background:#f3f5fa;color:#17181a;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:16px;margin-top:-8px}
 .planhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
 .planhead p{color:#5f6168;font-size:14px;margin:0}
-.fig{position:relative;height:clamp(320px,33vw,470px)}
+.fig{position:relative;height:440px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{paint-order:stroke;stroke:#f3f5fa;stroke-width:4px;font-family:Inter,sans-serif}
 .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:10px}
 .room{display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid #d8dbe2;border-radius:10px;padding:8px 10px}
 .room i{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid var(--wall)}
 .room b{margin-left:auto;white-space:nowrap}
+.planfoot{margin:10px 0 0;font-size:14px;color:#5f6168}
 .media{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .car{width:100%;max-width:1040px;margin-inline:auto}
 .car{position:relative}
@@ -146,7 +147,7 @@ footer{background:#000;color:#b6b8be;font-size:14px;border-top:1px solid var(--l
 footer a{color:#fff}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px}
 .src{font-size:13px;color:var(--muted);margin-top:12px}
-@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) max-content}.crow .bar{grid-column:1/-1;grid-row:2}.hours{height:200px;gap:4px}.hcol .pct{font-size:12px}.hcol .t{font-size:11px}.fig{height:auto;aspect-ratio:.42}}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) max-content}.crow .bar{grid-column:1/-1;grid-row:2}.hours{height:200px;gap:4px}.hcol .pct{font-size:12px}.hcol .t{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
 </style>
 </head>
@@ -176,6 +177,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr)
       <div class="planhead"><h2>Plano del local</h2><p>Plano orientativo a escala · medidas interiores en metros</p></div>
       <div class="fig" id="fig"></div>
       <div class="rooms" id="rooms"></div>
+      <p class="planfoot">Superficie interior aprox.: <b>67,1 m²</b> + terraza <b>30,1 m²</b> · total ≈ 97 m²</p>
     </div>
   </div>
 </section>
@@ -291,45 +293,83 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- Plano ---------- */
 const R=[
- {k:'principal',n:'Principal',a:'45,5 m²',c:'#dbe8f2',p:[[0,0],[4.2,0],[4.2,3.75],[3.86,3.75],[3.86,6.75],[4.75,6.75],[4.75,11.28],[3.3,11.28],[3.3,10.58],[0,10.58]],l:[2.1,5.6],d:'alt. 2,60'},
- {k:'cocina',n:'Cocina',a:'6,0 m²',c:'#fde3b8',p:[[3.86,3.75],[5.86,3.75],[5.86,6.75],[3.86,6.75]],l:[4.86,5.25],d:'3,00 × 2,00'},
- {k:'oficina',n:'Oficina',a:'10,4 m²',c:'#d3eadb',p:[[0,10.58],[3.15,10.58],[3.15,13.88],[0,13.88]],l:[1.6,12.2],d:'3,15 × 3,30'},
- {k:'trastero',n:'Trastero',a:'3,8 m²',c:'#e6dff3',p:[[3.3,11.28],[4.75,11.28],[4.75,13.88],[3.3,13.88]],l:[4.02,12.6],d:'1,45 × 2,60'},
- {k:'terraza',n:'Terraza',a:'30,1 m²',c:'#e3f1dc',p:[[0,13.88],[5,13.88],[5,20.18],[0,20.18]],l:[2.9,17.2],d:'5,00 × 6,30'},
- {k:'bano',n:'Baño',a:'1,4 m²',c:'#cdeaf0',p:[[0,13.88],[1.06,13.88],[1.06,15.24],[0,15.24]],l:[0.53,14.56],d:''}
+ {k:'principal',n:'Principal',a:'45,5 m²',c:'#ffe08a',p:[[0,0],[4.2,0],[4.2,3.75],[3.86,3.75],[3.86,6.75],[4.75,6.75],[4.75,11.28],[3.3,11.28],[3.3,10.58],[0,10.58]],l:[2.1,2.6],t:['45,5 m² · alt. 2,60 m'],big:1},
+ {k:'cocina',n:'Cocina',a:'6,0 m²',c:'#f6a08a',p:[[3.86,3.75],[5.86,3.75],[5.86,6.75],[3.86,6.75]],l:[4.9,4.7],t:['3,00 × 2,00 · 6,0 m²','alt. 2,60 → 1,40','(bajo escalera)']},
+ {k:'oficina',n:'Oficina',a:'10,4 m²',c:'#9fd0ea',p:[[0,10.58],[3.15,10.58],[3.15,13.88],[0,13.88]],l:[1.58,11.9],t:['3,15 × 3,30 · 10,4 m²','alt. 3,28 m']},
+ {k:'trastero',n:'Trastero',a:'3,8 m²',c:'#cbbbe8',p:[[3.3,11.28],[4.75,11.28],[4.75,13.88],[3.3,13.88]],l:[4.03,11.9],t:['1,45 × 2,60','3,8 m² · alt. 3,28']},
+ {k:'terraza',n:'Terraza',a:'30,1 m²',c:'#b7e0a8',p:[[0,13.88],[5,13.88],[5,20.18],[0,20.18]],l:[2.5,17.4],t:['5,00 × 6,30 · 30,1 m²'],big:1},
+ {k:'bano',n:'Baño',a:'1,4 m²',c:'#6cc4cf',p:[[0,13.88],[1.06,13.88],[1.06,15.24],[0,15.24]],l:[0.53,14.3],t:['1,06 × 1,36','alt. 3,28']}
 ];
 const fig=document.getElementById('fig');
 document.getElementById('rooms').innerHTML=R.map(r=>`<div class="room"><i style="background:${r.c}"></i>${r.n}<b>${r.a}</b></div>`).join('');
+const sizeFig=()=>{const W=fig.clientWidth;const hor=W>=700;fig.style.height=(hor?Math.min(560,Math.max(330,W*0.36)):W*2.75)+'px';};
 const drawPlan=()=>{
-  const W=fig.clientWidth,H=fig.clientHeight,hor=W>H;
-  const L=20.18,Wd=5.86,m=hor?{l:28,r:16,t:30,b:30}:{l:34,r:14,t:30,b:14};
-  const s=hor?Math.min((W-m.l-m.r)/L,(H-m.t-m.b)/Wd):Math.min((W-m.l-m.r)/Wd,(H-m.t-m.b)/L);
-  const ox=hor?m.l+((W-m.l-m.r)-L*s)/2:m.l+((W-m.l-m.r)-Wd*s)/2, oy=hor?m.t+((H-m.t-m.b)-Wd*s)/2:m.t;
-  const P=(x,y)=>hor?[ox+y*s,oy+(Wd-x)*s]:[ox+x*s,oy+y*s];
+  sizeFig();
+  const W=fig.clientWidth,H=fig.clientHeight,hor=W>=700;
+  const X0=-1.5,X1=6.9,Y0=-1.5,Y1=21.5;
+  const A=X1-X0,B=Y1-Y0;
+  const s=hor?Math.min(W/B,H/A):Math.min(W/A,H/B);
+  const ox=hor?(W-B*s)/2:(W-A*s)/2, oy=hor?(H-A*s)/2:(H-B*s)/2;
+  const P=(x,y)=>hor?[ox+(y-Y0)*s,oy+(X1-x)*s]:[ox+(x-X0)*s,oy+(y-Y0)*s];
   const pts=a=>a.map(([x,y])=>P(x,y).map(v=>v.toFixed(1)).join(',')).join(' ');
-  const fs=Math.max(12,Math.min(16,s*0.32));
-  let o=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e3f1dc"/><line x1="0" y1="0" x2="0" y2="8" stroke="#bcdcae" stroke-width="2"/></pattern></defs>`;
-  R.forEach(r=>{o+=`<polygon points="${pts(r.p)}" fill="${r.k=='terraza'?'url(#hat)':r.c}" stroke="var(--wall)" stroke-width="${Math.max(3,s*.12)}" stroke-linejoin="miter"/>`});
-  const gap=(a,b,col='#ffffff',w)=>{const A=P(...a),B=P(...b);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${col}" stroke-width="${w||Math.max(5,s*.16)}"/>`};
-  o+=gap([1,0],[2.95,0]);
-  o+=gap([1,0],[2.95,0],'#e2231a',Math.max(4,s*.12)).replace('/>',' stroke-dasharray="8 4"/>');
-  o+=gap([1.85,10.58],[3.15,10.58]);
-  o+=gap([3.86,5.2],[3.86,6.0]);
-  o+=gap([3.22,11.85],[3.22,12.55],'#ffffff',Math.max(6,s*.2));
-  o+=gap([1.25,13.88],[2.05,13.88]);
-  R.forEach(r=>{const [x,y]=P(...r.l);const small=r.k=='bano'||r.k=='trastero';const f=small?Math.max(11,fs-3):fs;
-    o+=`<text x="${x}" y="${y-(r.d?f*.35:0)}" text-anchor="middle" font-size="${f+ (r.k=='principal'||r.k=='terraza'?4:0)}" font-weight="700" fill="#16324a" style="stroke:${r.c}">${r.n}</text>`;
-    if(r.d&&!(small&&s<45))o+=`<text x="${x}" y="${y+f*1.05}" text-anchor="middle" font-size="${Math.max(11,f-2)}" fill="#1f2d3a" style="stroke:${r.c}">${r.d}</text>`;});
-  const [ex,ey]=P(1.97,0);
-  o+= hor?`<text x="${ex-10}" y="${ey}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#e2231a" transform="rotate(-90 ${ex-10} ${ey})">Entrada · persiana 1,95 m</text>`
-         :`<text x="${ex}" y="${ey-10}" text-anchor="middle" font-size="13" font-weight="700" fill="#e2231a">Entrada · persiana 1,95 m</text>`;
-  const dim=(a,b,t,off)=>{const A=P(...a),B=P(...b);const dx=hor?0:-off,dy=hor?off:0;const x1=A[0]+dx,y1=A[1]+dy,x2=B[0]+dx,y2=B[1]+dy,mx=(x1+x2)/2,my=(y1+y2)/2;
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="1"/><line x1="${x1-(hor?0:4)}" y1="${y1-(hor?4:0)}" x2="${x1+(hor?0:4)}" y2="${y1+(hor?4:0)}" stroke="var(--muted)"/><line x1="${x2-(hor?0:4)}" y1="${y2-(hor?4:0)}" x2="${x2+(hor?0:4)}" y2="${y2+(hor?4:0)}" stroke="var(--muted)"/><text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--muted)" ${hor?'':`transform="rotate(-90 ${mx} ${my})"`}>${t}</text>`};
-  o+=dim([0,0],[0,10.58],'10,58 m',hor?14:16);
-  o+=dim([0,13.88],[0,20.18],'6,30 m',hor?14:16);
-  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano del local con sala principal, cocina, oficina, trastero, baño y terraza">${o}</svg>`;
+  const fs=Math.max(11,Math.min(14,s*0.27));
+  const ink='#17181a',dimc='#5f6168';
+  let o='';
+  R.forEach(r=>{o+=`<polygon points="${pts(r.p)}" fill="${r.c}" stroke="${ink}" stroke-width="${Math.max(3,s*.11)}" stroke-linejoin="miter"/>`});
+  const ln=(a,b,col,w,extra='')=>{const [x1,y1]=P(...a),[x2,y2]=P(...b);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" ${extra}/>`};
+  const opening=(a,b)=>ln(a,b,'#ffffff',Math.max(5,s*.15));
+  /* persiana */
+  o+=opening([1,0],[2.95,0])+ln([1,0],[2.95,0],'#e2231a',Math.max(4,s*.1),'stroke-dasharray="8 4"');
+  /* huecos */
+  o+=opening([1.85,10.58],[3.15,10.58]);
+  o+=opening([3.86,5.15],[3.86,5.95]);
+  o+=opening([3.22,11.85],[3.22,12.55]);
+  o+=opening([1.25,13.88],[2.05,13.88]);
+  /* arcos de puertas: bisagra, punta cerrada, punta abierta */
+  const arc=(h,c,op)=>{const [hx,hy]=P(...h),[cx,cy]=P(...c),[px,py]=P(...op);const rr=Math.hypot(cx-hx,cy-hy);const cr=((cx-hx)*(py-hy)-(cy-hy)*(px-hx))>0?1:0;return `<path d="M${px},${py} L${hx},${hy} M${px},${py} A${rr},${rr} 0 0 ${cr} ${cx},${cy}" fill="none" stroke="${dimc}" stroke-width="1.3"/>`};
+  o+=arc([3.86,5.15],[3.86,5.95],[3.06,5.15]);
+  o+=arc([3.22,11.85],[3.22,12.55],[3.92,11.85]);
+  o+=arc([1.25,13.88],[2.05,13.88],[1.25,14.68]);
+  /* cotas */
+  const dim=(a,b,off,t,inside)=>{const a2=[a[0]+off[0],a[1]+off[1]],b2=[b[0]+off[0],b[1]+off[1]];const [x1,y1]=P(...a2),[x2,y2]=P(...b2);
+    let g='';if(!inside){g+=ln(a,a2,dimc,.8,'stroke-dasharray="2 3"')+ln(b,b2,dimc,.8,'stroke-dasharray="2 3"');}
+    g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${dimc}" stroke-width="1.1" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+    let ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+    const mx=(x1+x2)/2,my=(y1+y2)/2,nx=-Math.sin(ang*Math.PI/180),ny=Math.cos(ang*Math.PI/180),d=-(fs*0.55);
+    g+=`<text x="${mx+nx*d}" y="${my+ny*d}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" fill="${ink}" transform="rotate(${ang} ${mx+nx*d} ${my+ny*d})">${t}</text>`;return g};
+  o+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${dimc}"/></marker></defs>`;
+  o+=dim([0,0],[4.2,0],[0,-0.75],'4,20');
+  o+=dim([0,0],[0,10.58],[-0.75,0],'10,58');
+  o+=dim([0,10.58],[0,13.88],[-0.75,0],'3,30');
+  o+=dim([0,13.88],[0,20.18],[-0.75,0],'6,30');
+  o+=dim([0,20.18],[5,20.18],[0,0.75],'5,00');
+  o+=dim([5.86,3.75],[5.86,6.75],[0.55,0],'3,00');
+  o+=dim([5.86,6.75],[5.86,10.58],[0.55,0],'3,83');
+  o+=dim([0,5.35],[3.86,5.35],[0,0],'3,86',1);
+  o+=dim([0,8.9],[4.75,8.9],[0,0],'4,75',1);
+  o+=dim([1.85,10.2],[3.15,10.2],[0,0],'1,30',1);
+  o+=dim([1.06,15.75],[5,15.75],[0,0],'4,00',1);
+  /* etiquetas: bloque centrado y ajustado al ancho de cada estancia */
+  R.forEach(r=>{const xs=r.p.map(q=>P(...q)[0]),ys=r.p.map(q=>P(...q)[1]);
+    const bw=(r.k=='principal'?(hor?10.58*s:3.86*s):Math.max(...xs)-Math.min(...xs))-8, bh=(r.k=='principal'?(hor?3.86*s:10.58*s):Math.max(...ys)-Math.min(...ys))-6;
+    const out=bw<55, lines=bw<110?r.t.flatMap(t=>t.split(' · ')):r.t;
+    const fit=(want,txt,k)=>out?want:Math.max(9,Math.min(want,bw/(txt.length*k)));
+    const [cx,cy]=r.k=='principal'?P(...r.l):[(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2];
+    const nf=fit(r.big?fs+8:fs+1,r.n,0.78);const lfs=lines.map(t=>fit(Math.max(10,fs-(r.big?0:2)),t,0.56));
+    let tot=nf+lfs.reduce((x,y)=>x+y*1.22,0);const sc=(!out&&tot>bh)?bh/tot:1;
+    const tx=out?Math.max(...xs)+6:cx, an=out?'start':'middle', st=out?'#f3f5fa':r.c;
+    let y=cy-tot*sc/2+nf*sc*0.85;
+    o+=`<text x="${tx}" y="${y}" text-anchor="${an}" font-size="${nf*sc}" font-weight="800" fill="${ink}" style="stroke:${st};font-family:Montserrat,Inter,sans-serif">${r.n.toUpperCase()}</text>`;
+    lines.forEach((t,i)=>{y+=lfs[i]*sc*1.22;o+=`<text x="${tx}" y="${y}" text-anchor="${an}" font-size="${lfs[i]*sc}" fill="#2a2b2e" style="stroke:${st};stroke-width:3px">${t}</text>`});});
+  const [ex,ey]=P(1.97,-0.18);
+  o+= hor?`<text x="${ex-8}" y="${ey}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#e2231a" transform="rotate(-90 ${ex-8} ${ey})">Persiana enrollable 1,95 m</text>`
+         :`<text x="${ex}" y="${ey-4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#e2231a">Persiana enrollable 1,95 m</text>`;
+  /* escala 1 m */
+  const sb=hor?[W-16-s,H-14]:[W-16-s,H-14];
+  o+=`<line x1="${sb[0]}" y1="${sb[1]}" x2="${sb[0]+s}" y2="${sb[1]}" stroke="${ink}" stroke-width="3"/><text x="${sb[0]+s/2}" y="${sb[1]-8}" text-anchor="middle" font-size="12" fill="${ink}">1 m</text>`;
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano acotado del local con sala principal, cocina, oficina, trastero, baño y terraza">${o}</svg>`;
 };
-const roP=new ResizeObserver(drawPlan);roP.observe(fig);
+let pw=0;const roP=new ResizeObserver(()=>{if(fig.clientWidth!==pw){pw=fig.clientWidth;drawPlan();}});roP.observe(fig);
 
 /* ---------- Carrusel ---------- */
 const F=["Fachada con la persiana cerrada", "Entrada y escaparate", "Sala principal desde la entrada", "Sala principal hacia la calle", "Cocina bajo la escalera", "Zona de despacho en la sala", "Oficina: puerta y ventana originales", "Oficina: puerta acristalada al patio", "Oficina", "Oficina: vidriera de colores", "Oficina: salida a la terraza", "Baño", "Terraza", "Terraza hacia el local", "Terraza: acceso al interior"].map((c,i)=>({src:'fotos/'+String(i+1).padStart(2,'0')+'.jpg',c}));
