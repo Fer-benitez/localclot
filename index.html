@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Local Carrer del Clot 93</title>
+<meta name="description" content="Local en planta baja con terraza en Carrer del Clot 93, Barcelona: plano, fotos, barrio, mercado, afluencia y opciones de renta. Informe de Fernando Benítez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe de Fernando Benítez (HabiClic) para su cliente Fincas A.G. Núñez
+   IDEA el dosier de un local en alquiler: plano técnico primero, luego barrio, mercado, gente y renta
+   PICTURE el plano acotado dibujado a escala real, horizontal en web y vertical en móvil
+   COLOUR marca HabiClic: negro #17181a / #1e2023, blanco #f3f5fa, rojo #e2231a; plano sobre hoja clara
+   TYPE Montserrat títulos + Inter texto + Fredoka para el logo HabiClic
+   LAYOUT web: banda navy con título y cifras, plano a todo el ancho debajo; móvil: título, plano vertical, fotos */
+:root{color-scheme:dark;--bg:#17181a;--card:#1e2023;--card2:#292b2f;--ink:#f3f5fa;--muted:#9a9ca3;--line:rgba(200,200,208,.14);--navy:#e2231a;--navyd:#8a170f;--navyx:#000;--orange:#f3f5fa;--owash:#3a0f12;--oink:#ffb3ad;--green:#f3f5fa;--gwash:rgba(255,255,255,.07);--wall:#17181a;--red:#e2231a;--steel:#4a4d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:18px}
+p{margin:0 0 12px}
+a{color:#ff6b63}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--muted);max-width:70ch}
+.hero{background:radial-gradient(120% 140% at 100% 0%,#3a0f12 0%,#000 60%);color:#fff;border-bottom:1px solid var(--line);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.hlogo{display:flex;flex-direction:column;gap:6px}
+.habiclic-logo{font-family:Fredoka,sans-serif;font-weight:600;color:#E2231A;white-space:nowrap;line-height:1;display:inline-flex;align-items:baseline}
+.habiclic-logo .big{font-size:32px;letter-spacing:-.5px}
+.habiclic-logo .small{font-size:18px;letter-spacing:.8px}
+.habiclic-logo .big.c{margin-left:1px}
+.hlogo .rule{width:56px;height:2px;background:#E2231A;opacity:.55}
+.hlogo .signature{font-family:Fredoka,sans-serif;font-weight:500;font-size:11px;letter-spacing:3px;color:var(--ink)}
+.addr{background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+.hero .sub{color:#c9cbd1;margin-top:10px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:24px}
+.kpi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.kpi strong{display:block;font-family:Montserrat;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.kpi span{font-size:13px;color:#b6b8be}
+.kpi.hot{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 28px rgba(226,35,26,.34)}
+.kpi.hot span{color:#fff}
+.plan{background:#f3f5fa;color:#17181a;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:16px;margin-top:-8px}
+.planhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.planhead p{color:#5f6168;font-size:14px;margin:0}
+.fig{position:relative;height:clamp(320px,33vw,470px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:#f3f5fa;stroke-width:4px;font-family:Inter,sans-serif}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:10px}
+.room{display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid #d8dbe2;border-radius:10px;padding:8px 10px}
+.room i{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid var(--wall)}
+.room b{margin-left:auto;white-space:nowrap}
+.media{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.car{width:100%;max-width:1040px;margin-inline:auto}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--navy) 10%,var(--card)) 0 14px,var(--card) 14px 28px);border:2px dashed color-mix(in srgb,var(--navy) 45%,transparent);display:grid;place-items:center;text-align:center;color:var(--muted)}
+.slide strong{display:block;color:var(--ink);font-family:Montserrat;font-size:20px}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.slide figcaption span{background:rgba(0,0,0,.78);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:6px 12px}
+.slide figcaption b{background:var(--red);color:#fff;font-size:13px;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.slide.ph{border:0}
+.carbar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.btn{font:600 15px Inter;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--navy);color:#fff}
+.btn:hover{background:var(--navyd)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.grid2{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin-top:6px}
+.fact{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ico{width:36px;height:36px;flex:none;border-radius:10px;background:rgba(226,35,26,.14);display:grid;place-items:center}
+.ico svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{background:var(--owash);color:var(--oink);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.comp{display:grid;gap:6px;margin-top:14px}
+.crow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) max-content;gap:12px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.crow .n a{font-weight:600;text-decoration:none;color:var(--ink)}
+.crow .n a:hover{color:#ff6b63;text-decoration:underline}
+.crow .n small{display:block;color:var(--muted)}
+.bar{height:22px;border-radius:6px;background:rgba(255,255,255,.06);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--steel)}
+.crow.us .bar i{background:var(--red)}
+.crow.us .n a{color:#ff6b63}
+.crow .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crow .v small{display:block;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--steel)}
+.legend span.o::before{background:var(--red)}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:16px}
+.bigc{background:var(--card2);border-radius:14px;padding:18px;border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.bigc .ico{width:56px;height:56px;border-radius:16px}
+.bigc .ico svg{width:30px;height:30px}
+.bigc strong{font-family:Montserrat;font-size:clamp(28px,3.4vw,38px);display:block;line-height:1}
+.bigc span{font-size:14px;color:var(--muted)}
+.bigc.o .ico{background:var(--owash)}
+.bigc.o .ico svg{stroke:var(--oink)}
+.bigc.g .ico{background:var(--gwash)}
+.bigc.g .ico svg{stroke:var(--green)}
+.hours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:230px;margin-top:10px}
+.hcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;text-align:center}
+.hcol .pct{font-weight:700;font-size:14px}
+.hcol .col{width:100%;border-radius:8px 8px 4px 4px;background:var(--steel)}
+.hcol.peak .col{background:var(--red)}
+.hcol .t{font-size:12px;color:var(--muted);line-height:1.2}
+.hcol .em{font-size:20px;line-height:1}
+.ppl{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.ppl svg{width:18px;height:18px}
+.rowbars{display:grid;gap:8px;margin-top:10px}
+.rb{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.rb .bar i{background:#d92d2d}
+.rb b{text-align:right;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:16px}
+.opt{background:var(--card2);border-radius:16px;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px}
+.opt.rec{border:2px solid var(--red);box-shadow:0 0 30px rgba(226,35,26,.25)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.08);color:var(--ink)}
+.opt.rec .tag{background:var(--red);color:#fff}
+.opt .price{font-family:Montserrat;font-weight:800;font-size:40px;line-height:1;white-space:nowrap}
+.opt .price small{font-size:16px;font-weight:600;color:var(--muted)}
+.opt ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.opt .yr{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+footer{background:#000;color:#b6b8be;font-size:14px;border-top:1px solid var(--line)}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px}
+.src{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) max-content}.crow .bar{grid-column:1/-1;grid-row:2}.hours{height:200px;gap:4px}.hcol .pct{font-size:12px}.hcol .t{font-size:11px}.fig{height:auto;aspect-ratio:.42}}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="hlogo" aria-label="HabiClic, Fernando Benítez"><span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span><span class="rule"></span><span class="signature">FERNANDO BENÍTEZ</span></div>
+      <div class="addr">Carrer del Clot 93 · 08018 Barcelona</div>
+    </div>
+    <h1>Local en planta baja con terraza en El Clot</h1>
+    <p class="sub">Informe de comercialización preparado para Fincas A.G. Núñez: plano, barrio, mercado, afluencia de personas y opciones de renta. Diciembre 2026.</p>
+    <div class="kpis">
+      <div class="kpi"><strong>≈ 97 m²</strong><span>67 m² interior + 30 m² terraza</span></div>
+      <div class="kpi"><strong>1,95 m</strong><span>persiana enrollable a la calle</span></div>
+      <div class="kpi"><strong>≈ 9.500</strong><span>personas al día en la zona</span></div>
+      <div class="kpi hot"><strong>1.000–1.250 €</strong><span>renta mensual orientativa</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:20px">
+  <div class="wrap">
+    <div class="plan" id="plano">
+      <div class="planhead"><h2>Plano del local</h2><p>Plano orientativo a escala · medidas interiores en metros</p></div>
+      <div class="fig" id="fig"></div>
+      <div class="rooms" id="rooms"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Fotos</h2>
+    <p class="lead">Reportaje fotográfico del local: fachada, sala, cocina, oficina, baño y terraza.</p>
+    <div class="media">
+      <div class="car">
+        <div class="track" id="track" tabindex="0" aria-label="Carrusel de fotos"></div>
+        <div class="carbar"><button class="btn" id="prev" aria-label="Foto anterior">← Anterior</button><div class="dots" id="dots"></div><button class="btn" id="next" aria-label="Foto siguiente">Siguiente →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap grid2">
+    <div>
+      <h2>El local</h2>
+      <p>Local a pie de calle en una finca de 1910 en el Carrer del Clot, con entrada por persiana enrollable de 1,95 m. La sala principal, de unos 45 m² y 2,60 m de altura, ocupa la parte delantera y se ensancha hacia el fondo. Detrás hay una oficina de 3,15 × 3,30 m, un trastero, un baño y una cocina bajo la escalera.</p>
+      <p>Al fondo, una <strong>terraza privada de unos 30 m²</strong>, algo poco habitual en los locales del barrio. Las estancias del fondo tienen 3,28 m de altura.</p>
+      <div class="facts">
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><strong>6 espacios</strong><br>sala, cocina, oficina, trastero, baño y terraza</span></div>
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg></span><span><strong>2,60–3,28 m</strong><br>de altura libre</span></div>
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></span><span><strong>Terraza 5 × 6,30 m</strong><br>exterior privado al fondo</span></div>
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span><strong>Finca de 1910</strong><br>ref. catastral 2247806DF3824E0001LK</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>El barrio</h2>
+      <p>El Clot, en el distrito de Sant Martí, es un barrio residencial con mucha vida de calle. El Carrer del Clot es el eje del antiguo núcleo del barrio, con comercio de proximidad, bares y servicios.</p>
+      <div class="facts">
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></span><span><strong>Metro y tren</strong><br>Clot (L1, L2) y estación Clot-Aragó</span></div>
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg></span><span><strong>Mercat del Clot</strong><br>mercado municipal en el barrio</span></div>
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22v-7M7 15a5 5 0 1 1 10 0z"/></svg></span><span><strong>Parc del Clot</strong><br>parque y zona verde cercana</span></div>
+        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg></span><span><strong>25.879 vecinos</strong><br>11.155 hogares en la zona</span></div>
+      </div>
+      <div class="note"><strong>A tener en cuenta:</strong> en el catastro la planta baja figura con uso <strong>vivienda</strong> (97 m²). Antes de firmar con un inquilino conviene confirmar con el Ajuntament o un técnico qué actividad se puede abrir y si hace falta licencia o cambio de uso.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Locales en alquiler en la zona: entre 11 y 17 €/m²</h2>
+    <p class="lead">Anuncios activos en El Clot y Camp de l'Arpa, ordenados por precio por metro cuadrado. No hay ahora mismo locales anunciados en el propio Carrer del Clot. Son precios de anuncio; los contratos se suelen cerrar algo por debajo.</p>
+    <div class="legend"><span>Anuncios de la zona</span><span class="o">Este local (renta de mercado, 79 m² ponderados)</span></div>
+    <div class="comp" id="comp"></div>
+    <p class="src">Fuente: anuncios publicados en Fotocasa (búsquedas cercanas a Metro Clot y Parc del Clot), consultados en diciembre de 2026. Cada nombre enlaza a la búsqueda donde aparece el anuncio.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap">
+    <h2>¿Cuánta gente pasa por delante?</h2>
+    <p class="lead">Estimación de Huq a partir de datos de móviles, en un radio sobre el Carrer del Clot entre los números 79 y 118 (abril–mayo 2024).</p>
+    <div class="big3">
+      <div class="bigc"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5"/></svg></span><div><strong>≈ 14.500</strong><span>personas al día en la zona</span></div></div>
+      <div class="bigc o"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg></span><div><strong>≈ 9.500</strong><span>al día se quedan (compran, trabajan, viven)</span></div></div>
+      <div class="bigc g"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg></span><div><strong>≈ 5.000</strong><span>al día solo pasan de camino</span></div></div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>Horas con más movimiento</h3>
+        <p class="lead" style="font-size:14px;margin-top:6px">Dos picos: a primera hora (6–9 h) y a la vuelta del trabajo (18–21 h).</p>
+        <div class="hours" id="hours"></div>
+      </div>
+      <div class="card">
+        <h3>Cuánto tiempo se queda la gente</h3>
+        <p class="lead" style="font-size:14px;margin-top:6px">La mitad pasa entre 30 minutos y 2 horas en la zona: gente que hace recados y consume.</p>
+        <div class="rowbars" id="dwell"></div>
+        <h3 style="margin-top:20px">Quién vive en el barrio</h3>
+        <div class="rowbars" id="ages"></div>
+        <p class="src">Poder adquisitivo medio de los residentes: <strong>20.400 €</strong>. Mujeres 52,9 % · hombres 47,1 %. Visitantes internacionales: 4 %.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h3>De dónde viene la gente</h3>
+      <p class="lead" style="font-size:14px;margin-top:6px">El público es sobre todo del propio barrio y de los barrios de al lado, más algo del Maresme.</p>
+      <div class="rowbars" id="origin"></div>
+    </div>
+    <p class="src">Datos de Huq (versión de prueba, datos limitados) del 29 de abril a finales de mayo de 2024. Son estimaciones de una muestra de móviles, no un conteo real. Las cifras diarias salen de la media diaria que da Huq para la gente que se queda (9.500) y del reparto 66 % / 34 %. No hay desglose por día de la semana en la versión de prueba.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Opciones de renta</h2>
+    <p class="lead">Calculadas sobre 79 m² ponderados: 67 m² de interior más la terraza al 40 %. Renta mensual sin IVA ni gastos.</p>
+    <div class="opts" id="opts"></div>
+    <div class="note">La fianza legal para un local es de <strong>dos mensualidades</strong>, y es habitual pedir además una garantía adicional o aval. La renta definitiva depende de la actividad del inquilino, del estado de entrega y de lo que permita la licencia.</div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap cols">
+    <div><div class="hlogo"><span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span><span class="rule"></span><span class="signature">FERNANDO BENÍTEZ</span></div><p style="margin-top:12px">Informe preparado por Fernando Benítez para Fincas A.G. Núñez. Diciembre 2026.</p></div>
+    <div><strong style="color:#fff">Contacto</strong><br>+34 672 907 381<br><a href="mailto:fdbenitezr@gmail.com">fdbenitezr@gmail.com</a></div>
+    <div><strong style="color:#fff">Aviso</strong><br>Plano orientativo, no es un plano técnico firmado. Precios y afluencia son referencias de mercado, no una tasación.</div>
+  </div>
+</footer>
+
+<script>
+{
+const FC1='https://fotocasa.es/en/rental/commercial-premises/poi/metro-clot-barcelona/l';
+const FC2='https://fotocasa.es/en/rental/commercial-premises/poi/parc-del-clot-barcelona/l';
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Plano ---------- */
+const R=[
+ {k:'principal',n:'Principal',a:'45,5 m²',c:'#dbe8f2',p:[[0,0],[4.2,0],[4.2,3.75],[3.86,3.75],[3.86,6.75],[4.75,6.75],[4.75,11.28],[3.3,11.28],[3.3,10.58],[0,10.58]],l:[2.1,5.6],d:'alt. 2,60'},
+ {k:'cocina',n:'Cocina',a:'6,0 m²',c:'#fde3b8',p:[[3.86,3.75],[5.86,3.75],[5.86,6.75],[3.86,6.75]],l:[4.86,5.25],d:'3,00 × 2,00'},
+ {k:'oficina',n:'Oficina',a:'10,4 m²',c:'#d3eadb',p:[[0,10.58],[3.15,10.58],[3.15,13.88],[0,13.88]],l:[1.6,12.2],d:'3,15 × 3,30'},
+ {k:'trastero',n:'Trastero',a:'3,8 m²',c:'#e6dff3',p:[[3.3,11.28],[4.75,11.28],[4.75,13.88],[3.3,13.88]],l:[4.02,12.6],d:'1,45 × 2,60'},
+ {k:'terraza',n:'Terraza',a:'30,1 m²',c:'#e3f1dc',p:[[0,13.88],[5,13.88],[5,20.18],[0,20.18]],l:[2.9,17.2],d:'5,00 × 6,30'},
+ {k:'bano',n:'Baño',a:'1,4 m²',c:'#cdeaf0',p:[[0,13.88],[1.06,13.88],[1.06,15.24],[0,15.24]],l:[0.53,14.56],d:''}
+];
+const fig=document.getElementById('fig');
+document.getElementById('rooms').innerHTML=R.map(r=>`<div class="room"><i style="background:${r.c}"></i>${r.n}<b>${r.a}</b></div>`).join('');
+const drawPlan=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,hor=W>H;
+  const L=20.18,Wd=5.86,m=hor?{l:28,r:16,t:30,b:30}:{l:34,r:14,t:30,b:14};
+  const s=hor?Math.min((W-m.l-m.r)/L,(H-m.t-m.b)/Wd):Math.min((W-m.l-m.r)/Wd,(H-m.t-m.b)/L);
+  const ox=hor?m.l+((W-m.l-m.r)-L*s)/2:m.l+((W-m.l-m.r)-Wd*s)/2, oy=hor?m.t+((H-m.t-m.b)-Wd*s)/2:m.t;
+  const P=(x,y)=>hor?[ox+y*s,oy+(Wd-x)*s]:[ox+x*s,oy+y*s];
+  const pts=a=>a.map(([x,y])=>P(x,y).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const fs=Math.max(12,Math.min(16,s*0.32));
+  let o=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e3f1dc"/><line x1="0" y1="0" x2="0" y2="8" stroke="#bcdcae" stroke-width="2"/></pattern></defs>`;
+  R.forEach(r=>{o+=`<polygon points="${pts(r.p)}" fill="${r.k=='terraza'?'url(#hat)':r.c}" stroke="var(--wall)" stroke-width="${Math.max(3,s*.12)}" stroke-linejoin="miter"/>`});
+  const gap=(a,b,col='#ffffff',w)=>{const A=P(...a),B=P(...b);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${col}" stroke-width="${w||Math.max(5,s*.16)}"/>`};
+  o+=gap([1,0],[2.95,0]);
+  o+=gap([1,0],[2.95,0],'#e2231a',Math.max(4,s*.12)).replace('/>',' stroke-dasharray="8 4"/>');
+  o+=gap([1.85,10.58],[3.15,10.58]);
+  o+=gap([3.86,5.2],[3.86,6.0]);
+  o+=gap([3.22,11.85],[3.22,12.55],'#ffffff',Math.max(6,s*.2));
+  o+=gap([1.25,13.88],[2.05,13.88]);
+  R.forEach(r=>{const [x,y]=P(...r.l);const small=r.k=='bano'||r.k=='trastero';const f=small?Math.max(11,fs-3):fs;
+    o+=`<text x="${x}" y="${y-(r.d?f*.35:0)}" text-anchor="middle" font-size="${f+ (r.k=='principal'||r.k=='terraza'?4:0)}" font-weight="700" fill="#16324a" style="stroke:${r.c}">${r.n}</text>`;
+    if(r.d&&!(small&&s<45))o+=`<text x="${x}" y="${y+f*1.05}" text-anchor="middle" font-size="${Math.max(11,f-2)}" fill="#1f2d3a" style="stroke:${r.c}">${r.d}</text>`;});
+  const [ex,ey]=P(1.97,0);
+  o+= hor?`<text x="${ex-10}" y="${ey}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#e2231a" transform="rotate(-90 ${ex-10} ${ey})">Entrada · persiana 1,95 m</text>`
+         :`<text x="${ex}" y="${ey-10}" text-anchor="middle" font-size="13" font-weight="700" fill="#e2231a">Entrada · persiana 1,95 m</text>`;
+  const dim=(a,b,t,off)=>{const A=P(...a),B=P(...b);const dx=hor?0:-off,dy=hor?off:0;const x1=A[0]+dx,y1=A[1]+dy,x2=B[0]+dx,y2=B[1]+dy,mx=(x1+x2)/2,my=(y1+y2)/2;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="1"/><line x1="${x1-(hor?0:4)}" y1="${y1-(hor?4:0)}" x2="${x1+(hor?0:4)}" y2="${y1+(hor?4:0)}" stroke="var(--muted)"/><line x1="${x2-(hor?0:4)}" y1="${y2-(hor?4:0)}" x2="${x2+(hor?0:4)}" y2="${y2+(hor?4:0)}" stroke="var(--muted)"/><text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--muted)" ${hor?'':`transform="rotate(-90 ${mx} ${my})"`}>${t}</text>`};
+  o+=dim([0,0],[0,10.58],'10,58 m',hor?14:16);
+  o+=dim([0,13.88],[0,20.18],'6,30 m',hor?14:16);
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano del local con sala principal, cocina, oficina, trastero, baño y terraza">${o}</svg>`;
+};
+const roP=new ResizeObserver(drawPlan);roP.observe(fig);
+
+/* ---------- Carrusel ---------- */
+const F=["Fachada con la persiana cerrada", "Entrada y escaparate", "Sala principal desde la entrada", "Sala principal hacia la calle", "Cocina bajo la escalera", "Zona de despacho en la sala", "Oficina: puerta y ventana originales", "Oficina: puerta acristalada al patio", "Oficina", "Oficina: vidriera de colores", "Oficina: salida a la terraza", "Baño", "Terraza", "Terraza hacia el local", "Terraza: acceso al interior"].map((c,i)=>({src:'fotos/'+String(i+1).padStart(2,'0')+'.jpg',c}));
+const N=F.length,track=document.getElementById('track'),dots=document.getElementById('dots');
+track.innerHTML=F.map((f,i)=>`<figure class="slide ph" style="margin:0"><img src="${f.src}" alt="${f.c}" ${i?'loading="lazy"':''}><figcaption><span>${f.c}</span><b>${i+1} / ${N}</b></figcaption></figure>`).join('');
+dots.innerHTML=F.map(()=>'<i></i>').join('');
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(N-1,i));track.scrollTo({left:track.children[cur].offsetLeft-track.offsetLeft,behavior:'smooth'});};
+const mark=()=>{cur=Math.round(track.scrollLeft/(track.clientWidth+12));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));};
+track.addEventListener('scroll',mark,{passive:true});mark();
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+
+/* ---------- Comparables ---------- */
+const C=[
+ ['Av. Meridiana','El Clot · patio 12 m²',64,875,FC1],
+ ['C/ Mallorca 561','Camp de l\'Arpa · + IVA',72,1250,FC1],
+ ['C/ Font i Sagué','El Clot · persiana motorizada',64,1350,FC1],
+ ['Pl. Font i Sagué','junto al Mercat del Clot',30,770,FC1],
+ ['Av. Meridiana / Glòries','El Clot · dos escaparates',85,1600,FC1],
+ ['C/ Mallorca / Meridiana','El Clot · trastienda 20 m²',88,1500,FC1],
+ ['C/ Xifré','Clot–Encants · comunidad incl.',113,1100,FC1],
+ ['C/ València / Rogent','Camp de l\'Arpa',133,1500,FC1],
+ ['C/ Corunya','Camp de l\'Arpa · reformado',132,950,FC1],
+ ['C/ Rogent','Camp de l\'Arpa · patio y altillo',169,2200,FC1],
+ ['Ptge. de Vintró 5','El Clot · pasaje peatonal',161,980,FC1],
+ ['El Clot','terraza 11 m² · + IVA',200,2900,FC2]
+].map(([n,d,m,e,u])=>({n,d,m,e,u,r:e/m}));
+C.push({n:'Carrer del Clot 93',d:'este local · 79 m² pond.',m:79,e:1150,r:1150/79,us:1});
+C.sort((a,b)=>b.r-a.r);
+const max=Math.max(...C.map(c=>c.r));
+document.getElementById('comp').innerHTML=C.map(c=>`<div class="crow${c.us?' us':''}"><div class="n">${c.us?`<a href="#plano">${esc(c.n)}</a>`:`<a href="${c.u}" target="_blank" rel="noopener">${esc(c.n)}</a>`}<small>${esc(c.d)}</small></div><div class="bar"><i style="width:${(c.r/max*100).toFixed(1)}%"></i></div><div class="v"><strong>${c.r.toFixed(1).replace('.',',')} €/m²</strong><small>${fmt(c.e)} € · ${c.m} m²</small></div></div>`).join('');
+
+/* ---------- Afluencia ---------- */
+const TOT=14500,Hs=[['00–06 h',7],['06–09 h',21],['09–12 h',14],['12–15 h',17],['15–18 h',15],['18–21 h',20],['21–24 h',6]];
+const hm=Math.max(...Hs.map(h=>h[1]));
+document.getElementById('hours').innerHTML=Hs.map(([t,p])=>`<div class="hcol${p>=20?' peak':''}"><span class="pct">${p}%</span><div class="col" style="height:${(p/hm*70).toFixed(0)}%"></div><span class="t">${t}<br>≈ ${fmt(Math.round(TOT*p/100/100)*100)}</span></div>`).join('');
+const rows=(id,a,unit='%')=>{const mx=Math.max(...a.map(x=>x[1]));document.getElementById(id).innerHTML=a.map(([l,v])=>`<div class="rb"><span>${l}</span><div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><b>${String(v).replace('.',',')}${unit}</b></div>`).join('')};
+rows('dwell',[['< 30 min',33],['30 min–2 h',50],['2–4 h',17]]);
+rows('ages',[['0–14',12],['15–29',16],['30–44',22],['45–59',22],['60 +',27.9]]);
+rows('origin',[['08018 Clot',9.13],['08026',6.2],['08020',6.19],['08027',3.6],['Vilassar',2.82],['08025',2.12],['08013',2.08],['08028',1.65]]);
+
+/* ---------- Opciones ---------- */
+const O=[
+ {t:'Alquiler rápido',e:1000,tx:'Para cerrar pronto con un inquilino de servicios, oficina o almacén.',b:['Precio por debajo de la media','Más candidatos interesados','Menos margen de negociación']},
+ {t:'Precio de mercado',e:1150,tx:'En la mediana de la zona. La terraza justifica estar en la parte media-alta.',b:['Equilibrio entre precio y tiempo','Encaja con locales de 64–90 m² de El Clot','Recomendado para salir al mercado'],rec:1},
+ {t:'Precio alto',e:1350,tx:'Para actividades que aprovechan la terraza: estética, consulta, estudio o academia.',b:['Usar la terraza como reclamo','Puede tardar más en alquilarse','Dejar margen para negociar']}
+];
+document.getElementById('opts').innerHTML=O.map(o=>`<div class="opt${o.rec?' rec':''}"><span class="tag">${o.rec?'Recomendada':o.t}</span>${o.rec?`<h3>${o.t}</h3>`:''}<div class="price">${fmt(o.e)} €<small> /mes</small></div><div style="color:var(--muted);font-size:14px">${(o.e/79).toFixed(1).replace('.',',')} €/m² ponderado</div><p style="margin:4px 0 0">${o.tx}</p><ul>${o.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="yr">≈ ${fmt(o.e*12)} € al año</div></div>`).join('');
+}
+</script>
+
+</body>
+</html>
